@@ -108,6 +108,14 @@ async def scorecard_endpoint(dataset_id: str = Form(...)):
 # ─────────────────────────────────────────────
 # ❤️  HEALTH CHECK
 # ─────────────────────────────────────────────
+
+# Prometheus metrics endpoint (DevOps monitoring)
+from fastapi.responses import PlainTextResponse
+
+@app.get("/metrics")
+async def metrics():
+    return PlainTextResponse("# HELP ai_excel_up Application is up\n# TYPE ai_excel_up gauge\nai_excel_up 1\n")
+
 @app.get("/api/health")
 async def health():
     return {"status": "ok"}

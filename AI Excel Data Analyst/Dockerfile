@@ -1,8 +1,8 @@
 FROM python:3.12-slim
 WORKDIR /app
-COPY ["AI Excel Data Analyst/backend/requirements.txt", "./requirements.txt"]
+COPY backend/requirements.txt ./requirements.txt
 RUN pip install --no-cache-dir -r requirements.txt
-COPY ["AI Excel Data Analyst/backend/", "./"]
+COPY backend/ ./
 RUN mkdir -p uploads
 EXPOSE 8000
 HEALTHCHECK --interval=15s --timeout=5s --retries=3 CMD python -c "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health')"
