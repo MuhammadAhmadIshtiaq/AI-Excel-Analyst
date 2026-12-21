@@ -1,0 +1,7 @@
+global:
+  scrape_interval: 15s
+scrape_configs:
+  - job_name: ai-excel-backend
+    metrics_path: /metrics
+    static_configs:
+      - targets: ['ai-excel-service.ai-excel.svc.cluster.local:8000']

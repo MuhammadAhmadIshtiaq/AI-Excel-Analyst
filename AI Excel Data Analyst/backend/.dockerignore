@@ -1,0 +1,34 @@
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Environment files
+.env
+.env.*
+
+# Project-specific temp & upload files
+uploads/*
+!uploads/.gitkeep
+test.csv
+test_upload.py
+
+# Node and frontend artifacts (if any leaked)
+node_modules/
+.next/
+
+# Version control & IDEs
+.git/
+.gitignore
+.vscode/
+.idea/
+*.log
+.DS_Store

@@ -1,0 +1,17 @@
+services:
+  backend:
+    build: .
+    image: ai-excel-backend:latest
+    container_name: ai-excel-backend
+    restart: unless-stopped
+    ports:
+      - "8001:8000"
+    volumes:
+      - ai_excel_uploads:/app/uploads
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+volumes:
+  ai_excel_uploads:

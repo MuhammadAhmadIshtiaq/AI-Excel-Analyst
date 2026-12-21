@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ai-excel-backend
+  namespace: ai-excel
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: ai-excel-backend
+  template:
+    metadata:
+      labels:
+        app: ai-excel-backend
+    spec:
+      containers:
+        - name: backend
+          image: ai-excel-backend:latest
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8000
+          readinessProbe:
+            httpGet:
+              path: /api/health
+              port: 8000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /api/health
+              port: 8000
+            initialDelaySeconds: 15
+            periodSeconds: 20

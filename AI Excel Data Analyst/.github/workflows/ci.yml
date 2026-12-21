@@ -1,0 +1,20 @@
+name: AI Excel Analyst CI
+on: [push, pull_request]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Backend syntax tests
+        run: python -m py_compile "AI Excel Data Analyst/backend/main.py" "AI Excel Data Analyst/backend/engine.py" "AI Excel Data Analyst/backend/scorecard.py"
+      - name: Build Docker image
+        run: docker build -t ai-excel-backend:latest .
+      - name: Trivy scan
+        uses: aquasecurity/trivy-action@master
+        with:
+          image-ref: ai-excel-backend:latest
+          severity: HIGH,CRITICAL
+          exit-code: '0'

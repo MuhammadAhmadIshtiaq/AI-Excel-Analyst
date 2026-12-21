@@ -1,0 +1,27 @@
+---
+- name: Configure AI Excel Analyst server
+  hosts: localhost
+  connection: local
+  become: false
+  tasks:
+    - name: Ensure Git is installed
+      ansible.builtin.dnf:
+        name: [git]
+        state: present
+      become: true
+    - name: Check Docker version
+      ansible.builtin.command: docker --version
+      register: docker_version
+      changed_when: false
+    - name: Show Docker version
+      ansible.builtin.debug:
+        var: docker_version.stdout
+    - name: List project files
+      ansible.builtin.command: ls -la
+      args:
+        chdir: "{{ playbook_dir }}/.."
+      register: project_files
+      changed_when: false
+    - name: Show project files
+      ansible.builtin.debug:
+        var: project_files.stdout_lines
